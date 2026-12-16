@@ -44,6 +44,8 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
 dialog.addEventListener('close',()=>{if(previousFocus instanceof HTMLElement)previousFocus.focus({preventScroll:true});});
 $('#network').textContent=config.network||'TBA';
 $('#contract-short').textContent=config.contract?(config.contract.length>14?config.contract.slice(0,6)+'…'+config.contract.slice(-4):config.contract):'TBA';
+const copyContract=$('#copy-contract');
+if(config.contract){copyContract.hidden=false;copyContract.addEventListener('click',()=>copyText(config.contract));}
 const toggle=$('.menu-toggle'),nav=$('#navigation');
 function closeMenu(){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation');}
 toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
